@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Recetario · Dos direcciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="data.js"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="screens.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "density": "regular",
+  "noche_dark": true,
+  "mesa_dark": false
+}/*EDITMODE-END*/;
+
+// ─────────── Direction A · Noche (dark gourmet) ───────────
+const tokensNocheDark = {
+  brand: 'NOCHE · RECETARIO',
+  bg: '#0e0c0a',
+  text: '#f3eee5',
+  muted: 'rgba(243,238,229,0.5)',
+  accent: '#c89a4a',          // brass / gold
+  onAccent: '#0e0c0a',
+  card: '#171411',
+  hairline: 'rgba(243,238,229,0.10)',
+  hairlineStrong: 'rgba(243,238,229,0.25)',
+  fieldBg: 'rgba(243,238,229,0.04)',
+  fieldRadius: 14,
+  cardRadius: 18,
+  cardShadow: '0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.5)',
+  fabRadius: 28,
+  fabShadow: '0 10px 28px rgba(200,154,74,0.45), 0 0 0 1px rgba(0,0,0,0.4)',
+  tabBg: 'rgba(14,12,10,0.85)',
+  glassBg: 'rgba(20,18,15,0.55)',
+  glassBorder: 'rgba(255,255,255,0.18)',
+  heroFade1: 'rgba(14,12,10,0.55)',
+  heroFade2: 'rgba(14,12,10,0.95)',
+  aiBg: 'rgba(200,154,74,0.08)',
+  aiBorder: 'rgba(200,154,74,0.25)',
+  // type
+  displayFont: '"Fraunces", "Times New Roman", serif',
+  displayWeight: 400,
+  displayLetter: '-0.02em',
+  italic: 'italic',
+  cardTitleFont: '"Fraunces", serif',
+  cardTitleWeight: 500,
+  cardTitleLetter: '-0.01em',
+  bodyFont: '"Inter Tight", system-ui, sans-serif',
+  uiFont: '"Inter Tight", system-ui, sans-serif',
+  mono: '"JetBrains Mono", ui-monospace, monospace',
+  tabLetter: 0.2, tabCase: 'none',
+};
+const tokensNocheLight = { ...tokensNocheDark,
+  bg: '#f6f1e7', text: '#1c1611', muted: 'rgba(28,22,17,0.5)',
+  card: '#ffffff', hairline: 'rgba(28,22,17,0.10)', hairlineStrong: 'rgba(28,22,17,0.25)',
+  fieldBg: 'rgba(28,22,17,0.04)',
+  cardShadow: '0 1px 2px rgba(28,22,17,0.04), 0 8px 22px rgba(28,22,17,0.06)',
+  tabBg: 'rgba(246,241,231,0.85)',
+  glassBg: 'rgba(0,0,0,0.35)', glassBorder: 'rgba(255,255,255,0.3)',
+  heroFade1: 'rgba(0,0,0,0.25)', heroFade2: 'rgba(0,0,0,0.6)',
+  aiBg: 'rgba(200,154,74,0.10)', aiBorder: 'rgba(200,154,74,0.30)',
+};
+
+// ─────────── Direction B · Mesa (editorial warm) ───────────
+const tokensMesaLight = {
+  brand: 'MESA · NOTAS DE COCINA',
+  bg: '#f4ede2',
+  text: '#1a1612',
+  muted: 'rgba(26,22,18,0.55)',
+  accent: '#c64a26',           // ember
+  onAccent: '#fff8ec',
+  card: '#fbf6ec',
+  hairline: 'rgba(26,22,18,0.12)',
+  hairlineStrong: 'rgba(26,22,18,0.3)',
+  fieldBg: 'rgba(26,22,18,0.04)',
+  fieldRadius: 999,
+  cardRadius: 4,
+  cardShadow: 'none',
+  fabRadius: 16,
+  fabShadow: '0 6px 18px rgba(198,74,38,0.35)',
+  tabBg: 'rgba(244,237,226,0.92)',
+  glassBg: 'rgba(20,16,12,0.5)',
+  glassBorder: 'rgba(255,255,255,0.25)',
+  heroFade1: 'rgba(26,22,18,0.3)',
+  heroFade2: 'rgba(26,22,18,0.85)',
+  aiBg: 'rgba(198,74,38,0.06)',
+  aiBorder: 'rgba(198,74,38,0.18)',
+  displayFont: '"Newsreader", Georgia, serif',
+  displayWeight: 400,
+  displayLetter: '-0.025em',
+  italic: 'italic',
+  cardTitleFont: '"Newsreader", Georgia, serif',
+  cardTitleWeight: 500,
+  cardTitleLetter: '-0.015em',
+  bodyFont: '"Newsreader", Georgia, serif',
+  uiFont: '"Inter Tight", system-ui, sans-serif',
+  mono: '"JetBrains Mono", ui-monospace, monospace',
+  tabLetter: 1.2, tabCase: 'uppercase',
+};
+const tokensMesaDark = { ...tokensMesaLight,
+  bg: '#1a1410', text: '#f1e9da', muted: 'rgba(241,233,218,0.55)',
+  card: '#221a13', hairline: 'rgba(241,233,218,0.12)', hairlineStrong: 'rgba(241,233,218,0.3)',
+  fieldBg: 'rgba(241,233,218,0.04)',
+  tabBg: 'rgba(26,20,16,0.92)',
+};
+
+// Phone — used inside artboards
+function Phone({ tokens, density, initialScreen, recipeOverride }) {
+  return (
+    <div style={{
+      width: 380, height: 800, borderRadius: 46,
+      background: '#000', padding: 8,
+      boxShadow: '0 30px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.2)',
+      position: 'relative',
+    }}>
+      {/* dynamic island */}
+      <div style={{
+        position: 'absolute', top: 19, left: '50%', transform: 'translateX(-50%)',
+        width: 118, height: 34, borderRadius: 22, background: '#000', zIndex: 100,
+      }}/>
+      <div style={{
+        width: '100%', height: '100%', borderRadius: 38, overflow: 'hidden',
+      }}>
+        <App t={tokens} density={density} initialScreen={initialScreen} recipeOverride={recipeOverride}/>
+      </div>
+      {/* home indicator */}
+      <div style={{
+        position: 'absolute', bottom: 14, left: '50%', transform: 'translateX(-50%)',
+        width: 134, height: 5, borderRadius: 3, background: 'rgba(255,255,255,0.5)',
+        zIndex: 100,
+      }}/>
+    </div>
+  );
+}
+
+function Direction({ tokens, density, screens }) {
+  return (
+    <>
+      {screens.map(([label, key, recipe]) => (
+        <DCArtboard key={label} id={`${tokens.brand}-${label}`} label={label} width={380} height={800}>
+          <Phone tokens={tokens} density={density} initialScreen={key} recipeOverride={recipe}/>
+        </DCArtboard>
+      ))}
+    </>
+  );
+}
+
+function Root() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const noche = t.noche_dark ? tokensNocheDark : tokensNocheLight;
+  const mesa = t.mesa_dark ? tokensMesaDark : tokensMesaLight;
+
+  // For artboards we render fresh App instances with initialScreen.
+  // Detail uses an inline trick: we pass a default open recipe via window.RECIPES[0].
+  const screens = [
+    ['Recetas', 'recetas'],
+    ['Recetarios', 'libros'],
+    ['Plan semanal', 'plan'],
+    ['Lista de la compra', 'lista'],
+    ['Detalle · Cordero', 'detail'],
+    ['Crear · Importar', 'crear'],
+  ];
+
+  return (
+    <DesignCanvas>
+      <DCSection id="noche" title="Dirección A · Noche"
+        subtitle="Gastronómica oscura · brass + onyx · Fraunces / Inter Tight / JetBrains Mono">
+        {screens.map(([label, key]) => (
+          <DCArtboard key={'A'+label} id={'noche-'+key} label={label} width={380} height={800}>
+            <Phone tokens={noche} density={t.density} initialScreen={key}/>
+          </DCArtboard>
+        ))}
+      </DCSection>
+
+      <DCSection id="mesa" title="Dirección B · Mesa"
+        subtitle="Editorial cálido · cream + ember · Newsreader / Inter Tight / JetBrains Mono">
+        {screens.map(([label, key]) => (
+          <DCArtboard key={'B'+label} id={'mesa-'+key} label={label} width={380} height={800}>
+            <Phone tokens={mesa} density={t.density} initialScreen={key}/>
+          </DCArtboard>
+        ))}
+      </DCSection>
+
+      <TweaksPanel>
+        <TweakSection label="Densidad de cards"/>
+        <TweakRadio label="Densidad" value={t.density}
+          options={['compact','regular','comfy']}
+          onChange={(v) => setTweak('density', v)}/>
+        <TweakSection label="Modo claro / oscuro"/>
+        <TweakToggle label="A · Noche en oscuro" value={t.noche_dark}
+          onChange={(v) => setTweak('noche_dark', v)}/>
+        <TweakToggle label="B · Mesa en oscuro" value={t.mesa_dark}
+          onChange={(v) => setTweak('mesa_dark', v)}/>
+      </TweaksPanel>
+    </DesignCanvas>
+  );
+}
+
+// We need `screens.jsx` to support `initialScreen='detail'`. Let me wrap App
+// to pre-open a recipe when that's requested.
+const _App = window.App;
+window.App = function PatchedApp({ t, density, initialScreen }) {
+  const [tab, setTab] = React.useState(
+    initialScreen === 'detail' ? 'recetas' : (initialScreen || 'recetas')
+  );
+  const [recipe, setRecipe] = React.useState(
+    initialScreen === 'detail' ? window.RECIPES[0] : null
+  );
+  const open = (r) => setRecipe(r);
+  const back = () => setRecipe(null);
+  return (
+    <div style={{
+      width: '100%', height: '100%', position: 'relative',
+      background: t.bg, color: t.text, overflow: 'hidden',
+    }}>
+      <div style={{ height: '100%', overflowY: 'auto' }}>
+        {recipe ? <DetailScreen t={t} recipe={recipe} back={back}/>
+          : tab === 'recetas' ? <HomeScreen t={t} density={density} openRecipe={open} setTab={setTab}/>
+          : tab === 'libros' ? <LibrosScreen t={t} density={density}/>
+          : tab === 'plan' ? <PlanScreen t={t}/>
+          : tab === 'lista' ? <ListaScreen t={t}/>
+          : tab === 'crear' ? <CrearScreen t={t} back={() => setTab('recetas')}/>
+          : <HomeScreen t={t} density={density} openRecipe={open} setTab={setTab}/>}
+      </div>
+      {!recipe && tab !== 'crear' && <TabBar tab={tab} setTab={setTab} t={t}/>}
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Root/>);
+</script>
+
+</body>
+</html>
