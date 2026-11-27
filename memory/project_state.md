@@ -13,4 +13,4 @@
 ## Pendiente
 - Recetas del grupo privado de Telegram sin enlace directo (hace falta sesión).
 - 7 recetas sin ingredientes escritos (sushi, patatas a la riojana, ensalada de verano, bandumi, sobrasada, pastel 0,0, galletas de avena).
-- Decidir con Glenda: copos de avena con verduras (copos + calabaza) y rebozado de sarraceno (huevo) salen «no cumple» aunque el documento de Paco los da por buenos.
+- Resuelto 27-nov: las 3 recetas en desacuerdo con el documento se ajustaron (copos sin calabaza, rebozado sin huevo, sopa dulce con zumo de manzana).
