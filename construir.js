@@ -14,7 +14,7 @@ const verificadorSrc = fs.readFileSync(path.join(dir, 'verificador.js'), 'utf8')
 // pero se avisa del cambio que hay que hacer al cocinarla.
 const conResultado = recetas.map(r => {
   const c = V.verificar(r);
-  if (r.cambio) Object.assign(c, { estado: 'compatible', conCambio: r.cambio, veredicto: 'COMPATIBLE (con un cambio)' });
+  if (r.cambio) Object.assign(c, { estado: 'compatible', conCambio: r.cambio, veredicto: 'COMPATIBLE (con un cambio)', resumen: 'Vale si haces el cambio de abajo al cocinarla.' });
   return { ...r, compat: c };
 });
 const fuentes = {
