@@ -47,7 +47,7 @@
       'Cuando la verdura esté a medio cocer, prueba de sal y añade los copos. En unos 15 minutos están hechos.',
       'Los copos absorben el caldo: queda como una paella valenciana, con textura aterciopelada. Si faltan 3 verduras de la lista sale bueno igual.',
       'Al servir, pica un par de ajos crudos por encima.',
-    ], { doc: 'compatible' }),
+    ], { doc: 'compatible', note: 'Para que cumpla la dieta: quita la calabaza (los copos y la calabaza no van juntos).' }),
     R('Platos principales', 'Patatas y verduras al vapor', TG('verduras al vapor'), [
       ['Patatas', ''], ['Alcachofas', ''], ['Verduras variadas (lo más duro abajo)', ''], ['Agua', '1,25 l'], ['Agua de mar', 'para el caldo'],
     ], [
@@ -89,7 +89,7 @@
     ], [
       'Es la misma masa que la de los champiñones rebozados, cambiando la harina por harina de trigo sarraceno y añadiendo un buen puñado de espinacas crudas antes de triturar.',
       'Se usa con calabacín, cebolla nueva, alcachofas, coliflor y berenjena.',
-    ], { doc: 'compatible', note: 'Ojo: la masa original lleva huevo.' }),
+    ], { doc: 'compatible', note: 'Para que cumpla la dieta: cambia el huevo por harina de garbanzos.' }),
     R('Platos principales', 'Champiñones rebozados', TG_PRIV('Recetas sin gluten compatibles'), [
       'Champiñones', 'Harina', 'Huevo', 'Tomate maduro rallado', 'Aceite', 'Sal',
     ], [
@@ -120,7 +120,7 @@
     ], ['Se licúa todo hasta tener 1 litro de zumo. Opcional: té de orégano y comino, más verduras, cebolla, zanahoria.'], { doc: 'compatible' }),
     R('Crudos, ensaladas y sopas frías', 'Sopa dulce', YT_OTRO('gc3O-HwEpwo', 'Recetas Cantadas'), [
       ['Manzanas medianas', '4'], ['Zanahorias', '500 g'], ['Apio', '2 varitas'], ['Lechuga', ''], ['Girasol, sésamo y lino a partes iguales', '100 g'],
-    ], [], { doc: 'compatible' }),
+    ], [], { doc: 'compatible', note: 'Para que cumpla la dieta: usa las manzanas en zumo.' }),
     R('Crudos, ensaladas y sopas frías', 'Ensalada de arroz sin arroz, con coliflor', YT_OTRO('4wO_LsXhiBw', 'Recetas Cantadas'), [
       ['Coliflor', 'media'], ['Aceitunas', '20'], ['Zanahoria', 'media'], ['Pimiento rojo picado', '2 cucharadas'], ['Pipas de girasol', '100 g'],
       ['Aceite de oliva virgen extra', '3 cucharadas'], ['Tomate pequeño maduro', '1'], ['Sal', ''],
