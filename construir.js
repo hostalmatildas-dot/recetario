@@ -10,7 +10,13 @@ const V = require(path.join(dir, 'verificador.js'));
 const recetas = require(path.join(dir, 'paco-llinares.js'));
 const verificadorSrc = fs.readFileSync(path.join(dir, 'verificador.js'), 'utf8');
 
-const conResultado = recetas.map(r => ({ ...r, compat: V.verificar(r) }));
+// Si Glenda marcó una receta como «compatible con un cambio», se da por buena
+// pero se avisa del cambio que hay que hacer al cocinarla.
+const conResultado = recetas.map(r => {
+  const c = V.verificar(r);
+  if (r.cambio) Object.assign(c, { estado: 'compatible', conCambio: r.cambio, veredicto: 'COMPATIBLE (con un cambio)' });
+  return { ...r, compat: c };
+});
 const fuentes = {
   youtube: 'https://www.youtube.com/@FranciscoLlinares',
   telegram: 'https://t.me/s/CanalLlinares',

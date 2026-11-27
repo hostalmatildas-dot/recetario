@@ -13,4 +13,4 @@
 ## Pendiente
 - Recetas del grupo privado de Telegram sin enlace directo (hace falta sesión).
 - 7 recetas sin ingredientes escritos (sushi, patatas a la riojana, ensalada de verano, bandumi, sobrasada, pastel 0,0, galletas de avena).
-- 27-nov: las 3 recetas en desacuerdo se dejan como las escribió Paco, con una nota del arreglo (copos: quitar calabaza; rebozado: huevo → harina de garbanzos; sopa dulce: manzana en zumo).
+- 27-nov: copos con verduras, rebozado de sarraceno y sopa dulce quedan como las escribió Paco, marcadas «Compatible · con cambio» (campo cambio en paco-llinares.js).
