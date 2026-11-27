@@ -2529,6 +2529,10 @@ window.PACO_RECIPES = [
     "5 o 6 trocitos"
    ],
    [
+    "Calabaza",
+    "2 trocitos"
+   ],
+   [
     "Calabacín",
     "unos trocitos"
    ],
@@ -2552,7 +2556,7 @@ window.PACO_RECIPES = [
   "steps": [
    "Pon el litro de agua destilada al fuego y ve echando las verduras por este orden: champiñones o setas, cebolla, zanahoria, apio, nabo, repollo y judías verdes.",
    "Añade el aceite de oliva y la salmuera.",
-   "Sigue con las acelgas, el pimiento, la berenjena, las alcachofas en mitades, la coliflor, el calabacín y el tomate rallado.",
+   "Sigue con las acelgas, el pimiento, la berenjena, las alcachofas en mitades, la coliflor, la calabaza, el calabacín y el tomate rallado.",
    "Cuando la verdura esté a medio cocer, prueba de sal y añade los copos. En unos 15 minutos están hechos.",
    "Los copos absorben el caldo: queda como una paella valenciana, con textura aterciopelada. Si faltan 3 verduras de la lista sale bueno igual.",
    "Al servir, pica un par de ajos crudos por encima."
@@ -2564,8 +2568,8 @@ window.PACO_RECIPES = [
   },
   "segunDoc": "compatible",
   "compat": {
-   "estado": "compatible",
-   "veredicto": "COMPATIBLE",
+   "estado": "incompatible",
+   "veredicto": "INCOMPATIBLE",
    "tipo": "comida_verdura",
    "tipoMotivo": "Lleva verdura y nada de fruta.",
    "ingredientes": [
@@ -2825,6 +2829,23 @@ window.PACO_RECIPES = [
      "harinaSinConcretar": false
     },
     {
+     "texto": "calabaza",
+     "cat": "feculento",
+     "gluten": false,
+     "platano": false,
+     "acomp": null,
+     "miel": false,
+     "azucar": false,
+     "salRefinada": false,
+     "salSinConcretar": false,
+     "aguaSinConcretar": false,
+     "solanacea": false,
+     "manzana": false,
+     "zumo": false,
+     "oleo": false,
+     "harinaSinConcretar": false
+    },
+    {
      "texto": "calabacín",
      "cat": "verdura",
      "gluten": false,
@@ -2910,11 +2931,19 @@ window.PACO_RECIPES = [
      "harinaSinConcretar": false
     }
    ],
-   "incumple": [],
+   "incumple": [
+    {
+     "regla": "Comida de verdura: cereal y legumbre/feculento juntos no",
+     "ingrediente": "copos de avena",
+     "arreglo": "quítalo (o quita calabaza)"
+    }
+   ],
    "avisos": [],
-   "correcciones": [],
+   "correcciones": [
+    "copos de avena: quítalo (o quita calabaza)"
+   ],
    "sinClasificar": [],
-   "resumen": "Cumple los criterios de Paco Llinares."
+   "resumen": "No cumple: Comida de verdura: cereal y legumbre/feculento juntos no."
   }
  },
  {
@@ -4460,10 +4489,14 @@ window.PACO_RECIPES = [
   "sub": "Recetas para cualquier enfermedad",
   "seccion": "Platos principales",
   "img": "linear-gradient(135deg,#5a6a2a,#2a3214 60%,#7a8a3a)",
-  "note": "Adaptada: sin el huevo de la masa original (la harina de garbanzos chocaría con el sarraceno).",
+  "note": "Ojo: la masa original lleva huevo.",
   "ingredients": [
    [
     "Harina de trigo sarraceno",
+    ""
+   ],
+   [
+    "Huevo",
     ""
    ],
    [
@@ -4498,14 +4531,31 @@ window.PACO_RECIPES = [
   },
   "segunDoc": "compatible",
   "compat": {
-   "estado": "compatible",
-   "veredicto": "COMPATIBLE",
+   "estado": "incompatible",
+   "veredicto": "INCOMPATIBLE",
    "tipo": "comida_verdura",
    "tipoMotivo": "Lleva verdura y nada de fruta.",
    "ingredientes": [
     {
      "texto": "harina de trigo sarraceno",
      "cat": "cereal",
+     "gluten": false,
+     "platano": false,
+     "acomp": null,
+     "miel": false,
+     "azucar": false,
+     "salRefinada": false,
+     "salSinConcretar": false,
+     "aguaSinConcretar": false,
+     "solanacea": false,
+     "manzana": false,
+     "zumo": false,
+     "oleo": false,
+     "harinaSinConcretar": false
+    },
+    {
+     "texto": "huevo",
+     "cat": "animal",
      "gluten": false,
      "platano": false,
      "acomp": null,
@@ -4674,16 +4724,24 @@ window.PACO_RECIPES = [
      "harinaSinConcretar": false
     }
    ],
-   "incumple": [],
+   "incumple": [
+    {
+     "regla": "Sin carne, pescado, huevo ni marisco",
+     "ingrediente": "huevo",
+     "arreglo": "quítalo; si era para dar cuerpo, harina de garbanzos o una legumbre (en comida de verdura)"
+    }
+   ],
    "avisos": [
     {
      "regla": "Que la sal sea agua de mar o salmuera de sal del Himalaya",
      "ingrediente": "sal"
     }
    ],
-   "correcciones": [],
+   "correcciones": [
+    "huevo: quítalo; si era para dar cuerpo, harina de garbanzos o una legumbre (en comida de verdura)"
+   ],
    "sinClasificar": [],
-   "resumen": "Cumple los criterios de Paco Llinares."
+   "resumen": "No cumple: Sin carne, pescado, huevo ni marisco."
   }
  },
  {
@@ -6275,8 +6333,8 @@ window.PACO_RECIPES = [
   "note": "Ingredientes sacados de la descripción del vídeo; el paso a paso está en el vídeo.",
   "ingredients": [
    [
-    "Zumo de manzana (de 4 manzanas medianas)",
-    ""
+    "Manzanas medianas",
+    "4"
    ],
    [
     "Zanahorias",
@@ -6303,13 +6361,13 @@ window.PACO_RECIPES = [
   },
   "segunDoc": "compatible",
   "compat": {
-   "estado": "compatible",
-   "veredicto": "COMPATIBLE",
+   "estado": "incompatible",
+   "veredicto": "INCOMPATIBLE",
    "tipo": "comida_verdura",
-   "tipoMotivo": "Lleva verdura y nada de fruta.",
+   "tipoMotivo": "Mezcla fruta y verdura; gana lo que más hay (verdura).",
    "ingredientes": [
     {
-     "texto": "zumo de manzana",
+     "texto": "manzanas",
      "cat": "fruta_dulce",
      "gluten": false,
      "platano": false,
@@ -6321,7 +6379,7 @@ window.PACO_RECIPES = [
      "aguaSinConcretar": false,
      "solanacea": false,
      "manzana": true,
-     "zumo": true,
+     "zumo": false,
      "oleo": false,
      "harinaSinConcretar": false
     },
@@ -6428,11 +6486,19 @@ window.PACO_RECIPES = [
      "harinaSinConcretar": false
     }
    ],
-   "incumple": [],
+   "incumple": [
+    {
+     "regla": "Comida de verdura: sin fruta (solo vale la manzana en zumo)",
+     "ingrediente": "manzanas",
+     "arreglo": "tómala en zumo o quítala"
+    }
+   ],
    "avisos": [],
-   "correcciones": [],
+   "correcciones": [
+    "manzanas: tómala en zumo o quítala"
+   ],
    "sinClasificar": [],
-   "resumen": "Cumple los criterios de Paco Llinares."
+   "resumen": "No cumple: Comida de verdura: sin fruta (solo vale la manzana en zumo)."
   }
  },
  {

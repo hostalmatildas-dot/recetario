@@ -38,12 +38,12 @@
       ['Copos de avena', '160-170 g'], ['Agua destilada', '1 l'], ['Champiñones o setas', 'un puñado'], ['Cebolla', '1 mediana'],
       ['Zanahoria', 'media'], ['Apio', '1 ramita'], ['Nabo blanco', 'medio'], ['Repollo', 'un trocito'], ['Judías verdes', 'unas'],
       ['Acelgas', '2 o 3'], ['Pimiento (rojo o verde)', 'un trozo'], ['Berenjena', 'un trocito'], ['Alcachofas', '2 grandes'],
-      ['Coliflor', '5 o 6 trocitos'], ['Calabacín', 'unos trocitos'], ['Tomates maduros rallados', '2 o 3'],
+      ['Coliflor', '5 o 6 trocitos'], ['Calabaza', '2 trocitos'], ['Calabacín', 'unos trocitos'], ['Tomates maduros rallados', '2 o 3'],
       ['Aceite de oliva', 'un chorro'], ['Salmuera', 'al gusto'], ['Ajo crudo picado', '2 dientes'],
     ], [
       'Pon el litro de agua destilada al fuego y ve echando las verduras por este orden: champiñones o setas, cebolla, zanahoria, apio, nabo, repollo y judías verdes.',
       'Añade el aceite de oliva y la salmuera.',
-      'Sigue con las acelgas, el pimiento, la berenjena, las alcachofas en mitades, la coliflor, el calabacín y el tomate rallado.',
+      'Sigue con las acelgas, el pimiento, la berenjena, las alcachofas en mitades, la coliflor, la calabaza, el calabacín y el tomate rallado.',
       'Cuando la verdura esté a medio cocer, prueba de sal y añade los copos. En unos 15 minutos están hechos.',
       'Los copos absorben el caldo: queda como una paella valenciana, con textura aterciopelada. Si faltan 3 verduras de la lista sale bueno igual.',
       'Al servir, pica un par de ajos crudos por encima.',
@@ -85,11 +85,11 @@
       'Se hace con patata, o con arroz integral, o con pasta (uno solo de los tres).', 'La mayonesa se añade en el momento de comer.',
     ], { doc: 'compatible' }),
     R('Platos principales', 'Rebozado sin gluten de trigo sarraceno y espinacas', TG_PRIV('Recetas sin gluten compatibles'), [
-      'Harina de trigo sarraceno', 'Tomate maduro rallado', 'Espinacas crudas', 'Aceite', 'Sal', 'Calabacín, cebolla nueva, alcachofas, coliflor o berenjena',
+      'Harina de trigo sarraceno', 'Huevo', 'Tomate maduro rallado', 'Espinacas crudas', 'Aceite', 'Sal', 'Calabacín, cebolla nueva, alcachofas, coliflor o berenjena',
     ], [
       'Es la misma masa que la de los champiñones rebozados, cambiando la harina por harina de trigo sarraceno y añadiendo un buen puñado de espinacas crudas antes de triturar.',
       'Se usa con calabacín, cebolla nueva, alcachofas, coliflor y berenjena.',
-    ], { doc: 'compatible', note: 'Adaptada: sin el huevo de la masa original (la harina de garbanzos chocaría con el sarraceno).' }),
+    ], { doc: 'compatible', note: 'Ojo: la masa original lleva huevo.' }),
     R('Platos principales', 'Champiñones rebozados', TG_PRIV('Recetas sin gluten compatibles'), [
       'Champiñones', 'Harina', 'Huevo', 'Tomate maduro rallado', 'Aceite', 'Sal',
     ], [
@@ -119,7 +119,7 @@
       ['Aceite de oliva virgen extra', '50 g'], ['Semillas de girasol, sésamo y lino dorado', '50-100 g'], ['Sal del Himalaya', ''],
     ], ['Se licúa todo hasta tener 1 litro de zumo. Opcional: té de orégano y comino, más verduras, cebolla, zanahoria.'], { doc: 'compatible' }),
     R('Crudos, ensaladas y sopas frías', 'Sopa dulce', YT_OTRO('gc3O-HwEpwo', 'Recetas Cantadas'), [
-      ['Zumo de manzana (de 4 manzanas medianas)', ''], ['Zanahorias', '500 g'], ['Apio', '2 varitas'], ['Lechuga', ''], ['Girasol, sésamo y lino a partes iguales', '100 g'],
+      ['Manzanas medianas', '4'], ['Zanahorias', '500 g'], ['Apio', '2 varitas'], ['Lechuga', ''], ['Girasol, sésamo y lino a partes iguales', '100 g'],
     ], [], { doc: 'compatible' }),
     R('Crudos, ensaladas y sopas frías', 'Ensalada de arroz sin arroz, con coliflor', YT_OTRO('4wO_LsXhiBw', 'Recetas Cantadas'), [
       ['Coliflor', 'media'], ['Aceitunas', '20'], ['Zanahoria', 'media'], ['Pimiento rojo picado', '2 cucharadas'], ['Pipas de girasol', '100 g'],
